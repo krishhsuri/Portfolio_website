@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Krish Suri - Portfolio Website
 
-## Getting Started
+A world-class, modern portfolio website built with Next.js 14, Three.js, and stunning animations.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![Three.js](https://img.shields.io/badge/Three.js-3D-black?style=flat-square&logo=three.js)
+
+## ✨ Features
+
+- 🌐 **3D Animated Hero** - Interactive sphere with floating rings and particles
+- 🎯 **Custom Cursor** - Smooth magnetic cursor with hover states
+- 🎬 **Preloader** - Elegant loading animation
+- 📜 **Marquee Strip** - Infinite scrolling text
+- 🔄 **Horizontal Scroll** - Projects scroll horizontally on vertical scroll
+- 💪 **Skills Grid** - Categorized skill showcases
+- 📄 **Resume Download** - Direct PDF download
+- ✨ **Floating Elements** - Parallax background shapes
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **3D Graphics**: Three.js + React Three Fiber
+- **Styling**: CSS Modules
+- **Icons**: Lucide React
+
+## 🚀 Getting Started
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📁 Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── app/
+│   ├── globals.css      # Design system
+│   ├── layout.tsx       # Root layout
+│   └── page.tsx         # Main page
+└── components/
+    ├── Hero/            # Hero with 3D scene
+    ├── Scene3D/         # Three.js elements
+    ├── Cursor/          # Custom cursor
+    ├── Navigation/      # Fixed nav
+    ├── Preloader/       # Loading animation
+    ├── Marquee/         # Scrolling text
+    ├── About/           # About section
+    ├── Projects/        # Project showcase
+    ├── Skills/          # Skills grid
+    ├── Contact/         # Contact section
+    └── Footer/          # Footer
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔗 Links
 
-## Learn More
+- **GitHub**: [github.com/krishhsuri](https://github.com/krishhsuri)
+- **LinkedIn**: [linkedin.com/in/krish-suri-290866175](https://www.linkedin.com/in/krish-suri-290866175/)
+- **LeetCode**: [leetcode.com/u/krishhsuri](https://leetcode.com/u/krishhsuri/)
 
-To learn more about Next.js, take a look at the following resources:
+## 📧 Contact
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Email**: krish050805@gmail.com
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with ❤️ by Krish Suri
