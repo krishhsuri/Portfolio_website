@@ -8,30 +8,35 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Krish Suri | AI Systems & Quantitative Software Engineer",
+  title: "Krish Suri | Software & AI/ML Engineer",
   description:
-    "Systems, AI/ML, and Quantitative Software Engineer. WorldQuant BRAIN Consultant (40+ alphas submitted, Gold threshold), Applied AI Intern at ATRISI Education (713 commits, 901 files, RAG & LLM pipelines), and creator of Matchbook (Rust + PyO3 LOB engine).",
+    "Software & AI/ML Systems Engineer. Quantitative Research Consultant at WorldQuant BRAIN, Applied AI engineer across RAG, LLM gateways, and low-latency systems in Rust.",
   keywords: [
     "Krish Suri",
-    "Quantitative Finance",
-    "WorldQuant BRAIN",
-    "ATRISI Education",
-    "Systems Engineer",
+    "Software Engineer",
+    "AI/ML Engineer",
     "Applied AI",
-    "Fastify",
+    "Systems Engineer",
     "Rust",
     "PyO3",
-    "Limit Order Book",
-    "Machine Learning",
-    "PyTorch",
-    "Portfolio",
+    "Fastify",
+    "PostgreSQL",
+    "pgvector",
+    "RAG",
+    "LLM Pipelines",
+    "WorldQuant BRAIN",
+    "ATRISI Education",
   ],
   authors: [{ name: "Krish Suri", url: "https://github.com/krishhsuri" }],
   openGraph: {
-    title: "Krish Suri | AI Systems & Quantitative Software Engineer",
+    title: "Krish Suri | Software & AI/ML Engineer",
     description:
-      "Systems, AI/ML, and Quantitative Software Engineer. WorldQuant BRAIN Consultant, Applied AI Intern @ ATRISI Education (713 commits), and creator of Matchbook LOB (Rust + PyO3).",
+      "Software & AI/ML Systems Engineer. Quantitative Research Consultant at WorldQuant BRAIN and Applied AI engineer across RAG, LLM gateways, and low-latency systems in Rust.",
     type: "website",
+  },
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.png",
   },
 };
 
