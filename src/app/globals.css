@@ -1,244 +1,79 @@
-/* ============================================
-   KRISH SURI - PORTFOLIO
-   Dark Blue + Black Theme
-   ============================================ */
+@import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
-:root {
-  /* Color System - Dark Blue + Black */
-  --bg-primary: #050508;
-  --bg-secondary: #0a0a12;
-  --bg-tertiary: #0f0f1a;
-  --bg-card: #12121f;
-
-  /* Accent Colors */
-  --accent-primary: #3b82f6;
-  --accent-secondary: #60a5fa;
-  --accent-light: #93c5fd;
-  --accent-glow: #2563eb;
-
-  /* Gradient */
-  --gradient-main: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
-  --gradient-text: linear-gradient(90deg, #60a5fa 0%, #3b82f6 50%, #1e40af 100%);
-  --gradient-subtle: linear-gradient(180deg, rgba(59, 130, 246, 0.1) 0%, transparent 100%);
-
-  /* Text Colors */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-
-  /* Borders */
-  --border-subtle: rgba(59, 130, 246, 0.15);
-  --border-hover: rgba(59, 130, 246, 0.4);
-
-  /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
-
-  /* Spacing */
-  --section-padding: clamp(80px, 10vw, 150px);
-  --container-width: 1400px;
-  --container-padding: clamp(20px, 5vw, 80px);
-
-  /* Transitions */
-  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-smooth: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ============================================
-   RESET & BASE
-   ============================================ */
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  font-family: var(--font-sans);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: 1.6;
-  overflow-x: hidden;
-  cursor: none;
-}
-
-/* Noise texture overlay for premium feel */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  opacity: 0.03;
-  pointer-events: none;
-  z-index: 10000;
-}
-
-/* Hide default cursor on interactive elements */
-a,
-button,
-[role="button"] {
-  cursor: none;
-}
-
-/* Custom Selection */
-::selection {
-  background: var(--accent-primary);
-  color: var(--text-primary);
-}
-
-/* ============================================
-   TYPOGRAPHY
-   ============================================ */
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-h1 {
-  font-size: clamp(3rem, 10vw, 8rem);
-}
-
-h2 {
-  font-size: clamp(2rem, 5vw, 4rem);
-}
-
-h3 {
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-p {
-  font-size: clamp(1rem, 1.2vw, 1.25rem);
-  color: var(--text-secondary);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-/* ============================================
-   UTILITIES
-   ============================================ */
-
-.container {
-  max-width: var(--container-width);
-  margin: 0 auto;
-  padding: 0 var(--container-padding);
-}
-
-.section {
-  padding: var(--section-padding) 0;
-  position: relative;
-}
-
-.gradient-text {
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.accent-dot {
-  color: var(--accent-primary);
-}
-
-/* Glow effect */
-.glow {
-  filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.3));
-}
-
-/* ============================================
-   ANIMATIONS
-   ============================================ */
-
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
   }
 
-  50% {
-    transform: translateY(-20px) rotate(2deg);
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", Roboto, sans-serif;
+    background-color: #FAF7F2;
+    color: #1C1917;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-@keyframes pulse-glow {
-
-  0%,
-  100% {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
+/* Warm Beige & Terracotta Micro-Grid Background */
+.beige-grid-bg {
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(234, 88, 12, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 90% 40%, rgba(249, 115, 22, 0.05) 0%, transparent 40%),
+    linear-gradient(to right, rgba(120, 80, 40, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 80, 40, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
 }
 
-@keyframes slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Warm Editorial Card Utilities */
+.warm-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(120, 80, 40, 0.1);
+  box-shadow: 0 4px 20px -2px rgba(40, 25, 10, 0.04), 0 2px 6px -1px rgba(40, 25, 10, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+.warm-card:hover {
+  border-color: rgba(234, 88, 12, 0.35);
+  box-shadow: 0 12px 30px -4px rgba(40, 25, 10, 0.08), 0 4px 12px -2px rgba(234, 88, 12, 0.06);
 }
 
-/* ============================================
-   SCROLLBAR
-   ============================================ */
-
+/* Sleek Warm Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: #FAF7F2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--accent-primary);
-  border-radius: 4px;
+  background: rgba(120, 80, 40, 0.2);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-secondary);
+  background: rgba(234, 88, 12, 0.45);
+}
+
+/* Print Styles for Resume */
+@media print {
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
 }
