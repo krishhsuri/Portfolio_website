@@ -83,7 +83,7 @@ export default function ResumePreview() {
               Professional Summary
             </h2>
             <p className="text-neutral-700 leading-normal text-[11px]">
-              Full-Stack & Systems Software Engineer with internship experience building and shipping production AI systems end to end. B.Tech Computer Science student at JIIT with expertise in Fastify, FastAPI, React, PostgreSQL, Redis, Rust, and LLM-powered RAG pipelines. Official WorldQuant BRAIN Research Consultant. Comfortable owning features across the full stack—backend API design, database schema, frontend delivery, and containerized deployment in real engineering teams.
+              Software &amp; AI/ML systems engineer with internships at ATRISI (June–Aug 2026) and Terai shipping production platforms end to end — backends, database schema, RAG pipelines, and multi-provider LLM gateways. Independent work covers a microsecond matching engine in Rust, a Kubernetes self-healing controller with a local LLM diagnostic brain, cascaded email classification, a multi-asset market-data forecasting stack, and a full-stack AI study product. Research Consultant at WorldQuant BRAIN since Aug 2026 (40+ statistical models, judged out-of-sample). Open to remote work and relocation.
             </p>
           </div>
 
@@ -128,11 +128,8 @@ export default function ResumePreview() {
                   </div>
                   <span className="text-[10px] font-mono text-neutral-500">{proj.tech.slice(0, 4).join(", ")}</span>
                 </div>
-                <p className="text-neutral-700 leading-normal">
-                  <strong>Architecture:</strong> {proj.architecture}
-                </p>
                 <ul className="list-disc pl-4 space-y-0.5 text-neutral-700">
-                  {proj.metrics.map((m, i) => (
+                  {proj.metrics.slice(0, 2).map((m, i) => (
                     <li key={i} className="leading-normal">
                       {m}
                     </li>
@@ -149,16 +146,16 @@ export default function ResumePreview() {
             </h2>
             <div className="space-y-0.5 text-neutral-700">
               <div>
-                <strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, Rust, C++, Bash
+                <strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, Rust, Go, C++, Bash
               </div>
               <div>
-                <strong>AI/ML & Quant:</strong> LangChain, Production RAG (HyDE, RRF, GraphRAG), pgvector, spaCy NLP, Whisper ASR, PyTorch, TimescaleDB
+                <strong>AI/ML & Data:</strong> LangChain, Production RAG (HyDE, RRF, GraphRAG), pgvector, spaCy NLP, Ollama, OpenAI API, Whisper ASR, PyTorch, TimescaleDB
               </div>
               <div>
                 <strong>Backend & Web:</strong> Node.js, Fastify, FastAPI, Drizzle ORM, Celery, BullMQ, Redis, OAuth 2.0, REST APIs
               </div>
               <div>
-                <strong>Databases & Cloud:</strong> PostgreSQL, MongoDB Atlas, Docker, Kubernetes, GitHub Actions CI/CD, Railway, AWS EC2
+                <strong>Databases & Cloud:</strong> PostgreSQL, MongoDB Atlas, Docker, Kubernetes, Cilium, GitHub Actions CI/CD, Railway, Oracle Cloud, AWS EC2
               </div>
             </div>
           </div>

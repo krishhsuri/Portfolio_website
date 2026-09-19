@@ -22,7 +22,7 @@ export default function ExperienceTimeline() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-stone-600 max-w-md">
-            Production engineering internships and official quantitative research roles.
+            Production engineering internships and official research consultancy roles.
           </p>
         </div>
 

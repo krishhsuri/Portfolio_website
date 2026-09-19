@@ -15,14 +15,14 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
     {
       value: "10 Mos",
       label: "Production AI Experience",
-      meta: "Full-stack AI systems at ATRISI (RAG, LLM gateway, RBAC)",
+      meta: "ATRISI + Terai internships shipping RAG, LLM gateways, and full-stack AI",
       icon: <Cpu className="text-orange-600" size={16} />,
       badgeColor: "border-orange-200 bg-orange-50 text-orange-700",
     },
     {
       value: "40+",
-      label: "Alphas Formulated",
-      meta: "Research Consultant at WorldQuant BRAIN across global equities",
+      label: "Statistical Models Researched",
+      meta: "Research Consultant at WorldQuant BRAIN, validated out-of-sample",
       icon: <Activity className="text-amber-700" size={16} />,
       badgeColor: "border-amber-200 bg-amber-50 text-amber-800",
     },
@@ -70,7 +70,7 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
 
             {/* Lead Narrative - Factual, comprehensive scope of work */}
             <p className="text-sm sm:text-base text-stone-600 leading-relaxed mb-6">
-              I build software across three core disciplines: deterministic matching engines in <span className="text-stone-900 font-semibold">Rust</span> with mathematical quoting models; production backends and asynchronous data pipelines handling schema migrations, multi-tenant RBAC, and distributed queue workloads; and applied AI systems spanning multi-provider failover gateways, <span className="text-stone-900 font-semibold">GraphRAG</span>, and cascaded ML classification pipelines.
+              I build software across three core disciplines: low-latency engines in <span className="text-stone-900 font-semibold">Rust</span> where microsecond determinism and zero-copy boundaries matter; production backends and asynchronous data pipelines handling schema migrations, multi-tenant RBAC, and distributed queue workloads; and applied AI systems spanning multi-provider failover gateways, <span className="text-stone-900 font-semibold">GraphRAG</span>, and cascaded ML classification pipelines.
             </p>
 
             {/* Primary Action CTAs */}

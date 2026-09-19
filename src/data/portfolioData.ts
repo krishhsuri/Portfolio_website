@@ -14,7 +14,7 @@ export const PORTFOLIO_OWNER = {
     degree: "B.Tech in Computer Science and Engineering",
     period: "Aug 2023 – Aug 2027",
   },
-  status: "Software & AI/ML Systems Engineer • Quantitative Research Consultant",
+  status: "Software & AI/ML Systems Engineer • Low-Latency Systems & Applied AI",
 };
 
 export const WALLPAPERS: WallpaperOption[] = [
@@ -48,21 +48,21 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "matchbook",
     title: "Matchbook",
-    subtitle: "In-Memory Limit Order Book & Market-Making Simulation Engine",
-    category: "quant",
+    subtitle: "Low-Latency In-Memory Matching Engine with Zero-Copy Python Bindings",
+    category: "systems",
     statusBadge: "Building Privately",
     isPrivate: true,
-    icon: "chart",
+    icon: "speed",
     tech: ["Rust", "PyO3", "Python", "Polars", "proptest", "criterion", "maturin"],
     metrics: [
-      "Currently building privately in Rust with zero-copy Python bindings",
-      "Deterministic FIFO queue walk & discrete-event wire latency simulation",
-      "Avellaneda-Stoikov market-making model with session volatility tracking",
-      "Integer basis-point fee accounting (maker rebate & taker fee reconciliation)",
+      "Microsecond-scale, fully deterministic order matching with strict FIFO time priority",
+      "Zero-copy Rust ↔ Python boundary via PyO3, crossing FFI only on top-of-book state changes",
+      "Discrete-event latency simulation (min-heap scheduler) to model real network round-trips",
+      "Property-based (proptest) invariant suite plus criterion benchmarks guarding every hot path",
     ],
-    challenge: "Building a deterministic, microsecond-accurate limit order book matching engine and market-making simulation without Python latency overhead, exposing an ergonomic zero-copy Python API for analytical quoting models.",
-    architecture: "Currently building privately in Rust. Dual-layer architecture: The core matching engine is written in Rust (engine-core) using BTreeMap<Price, VecDeque<Order>> for price levels and strict FIFO time priority. Python bindings (engine-py) are generated via PyO3 and maturin. The Rust engine owns the high-speed historical replay loop, crossing the FFI boundary only on Top-Of-Book (TOB) state changes. Features the Avellaneda-Stoikov quoting model with quadratic variation session volatility, discrete-event wire latency min-heap simulation, and queue position walk.",
-    outcomes: "Active private development in Rust. Core matching engine and market-making strategy layers implemented with deterministic FIFO execution and wire latency simulation.",
+    challenge: "High-throughput event engines usually force a choice between raw speed and a usable API: the fast path lives in a systems language, while the analytics and research layer lives in Python and pays a serialization tax on every event. I wanted a matching engine with predictable microsecond latency that Python could drive directly without copying data across the boundary.",
+    architecture: "Dual-layer design. The core engine (engine-core) is written in Rust around a BTreeMap<Price, VecDeque<Order>> structure that gives O(log n) price-level lookup with O(1) FIFO order rotation, so matching cost stays predictable instead of degrading under load. A second crate (engine-py) exposes it to Python through PyO3 and maturin with zero-copy buffers. Rust owns the hot replay loop and only crosses the FFI boundary when top-of-book state actually changes, which keeps per-event overhead near the cost of the match itself. A discrete-event min-heap models wire latency so the simulation reflects real round-trip delays rather than instantaneous fills, and an integer-only accounting layer avoids floating-point drift across millions of events.",
+    outcomes: "In active private development. The matching core, the zero-copy binding layer, and the latency simulator are implemented and covered by property-based invariant tests and criterion benchmarks, with an analytical quoting strategy layer built on top as the first real workload driving the engine.",
   },
   {
     id: "orbit",
@@ -70,7 +70,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Autonomous Gmail Email & Task Classification Platform",
     category: "ai",
     statusBadge: "Live Demo & Open Source",
-    icon: "zap",
+    icon: "mail",
     tech: ["FastAPI", "Next.js", "PostgreSQL", "Redis", "spaCy NER", "Groq Llama-3-8B", "Celery", "Docker"],
     metrics: [
       "87% precision on 500+ emails with 150ms average inference latency",
@@ -87,21 +87,59 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "finlagx",
     title: "FinLagX",
-    subtitle: "Multi-Asset Lead-Lag & Financial Forecasting Platform",
-    category: "quant",
-    statusBadge: "Research Under Review @ IMSCI",
-    icon: "trending",
+    subtitle: "Multi-Asset Market Data & Forecasting Platform",
+    category: "fintech",
+    statusBadge: "Open Source Forecasting Platform",
+    icon: "chart",
     tech: ["Python", "PyTorch", "TimescaleDB", "MongoDB", "Redis", "Docker Compose", "Streamlit", "MLflow"],
     metrics: [
       "10 years of market data aggregated across 22+ global financial instruments",
       "20+ technical indicator and macroeconomic feature engineering layer",
       "63% directional accuracy on lead-lag baseline",
-      "Academic research paper presented at IMSCI conference",
+      "Four-service Docker Compose stack: TimescaleDB, MongoDB, Redis, and a Streamlit research UI",
     ],
-    challenge: "Global financial instruments exhibit temporal dependencies and non-stationary lead-lag cross-correlations that standard linear models fail to detect, often suffering from severe data leakage in backtests.",
+    challenge: "Financial markets move together with delays — one instrument reacts hours or days before another — and those relationships drift over time, so standard models both miss them and quietly leak future information into their own backtests, producing results that look great and mean nothing.",
     architecture: "Aggregated 10 years of tick and daily price data into TimescaleDB with automated ingestion scripts. Engineered deep learning models in PyTorch spanning LSTM, Temporal Convolutional Networks (TCN), and Transformer architectures with FinBERT financial sentiment as an auxiliary signal. Fixed a persistent train/test performance gap by discovering a date-based hard split distribution shift and implementing chronological 80/20 walk-forward validation.",
-    outcomes: "Containerized the full ML stack across 4 microservices (TimescaleDB, MongoDB, Redis, PgAdmin) via Docker Compose. Research presented at IMSCI and under publication review.",
+    outcomes: "Shipped as a containerized ML platform across 4 microservices (TimescaleDB, MongoDB, Redis, PgAdmin) via Docker Compose, with MLflow tracking and a Streamlit UI for inspecting forecasts.",
     githubUrl: "https://github.com/krishhsuri/FinLagX",
+  },
+  {
+    id: "aegis-sre",
+    title: "Aegis-SRE",
+    subtitle: "Autonomous Self-Healing Immune System for Kubernetes",
+    category: "systems",
+    statusBadge: "p50 MTTR · 11s",
+    icon: "shield",
+    tech: ["Python", "Go", "Kubernetes (K3s)", "Ollama (Llama 3.2/3.1)", "Oracle Cloud (ARM A1)", "Prometheus", "FastAPI", "Cilium"],
+    metrics: [
+      "Median 11s from Prometheus/Falco alert to a verified-healthy cluster — rollout restart for ops faults, Cilium quarantine for intrusions",
+      "Classifies every incident as an operational bug or an active security intrusion before choosing how to respond",
+      "Zero-cost K3s cluster provisioned on Oracle Cloud ARM A1 (4 OCPU / 24GB RAM, Always Free tier)",
+      "Local LLM diagnostic brain (Ollama Llama 3.2/3.1) with RAG retrieval over SRE runbooks and MITRE ATT&CK notes",
+    ],
+    challenge: "Standard auto-remediation can't tell an operational bug from an active security intrusion — and blindly restarting a compromised pod destroys forensic evidence while letting the attacker persist elsewhere in the cluster.",
+    architecture: "A sensing layer (Prometheus + Falco eBPF + Loki) feeds a local LLM diagnostic brain (Ollama, TF-IDF RAG over SRE runbooks and MITRE ATT&CK mappings) that classifies each alert. A Python guardrail engine vets the LLM's proposed action against blocklists, confidence thresholds, and rate limits before a Go controller executes it — either a rollout restart/scale for operational bugs, or a Cilium NetworkPolicy quarantine that isolates a compromised pod's network while preserving its state for forensic analysis.",
+    outcomes: "Provisioned the Oracle Cloud K3s cluster on ARM A1, wired Ollama/RAG for incident diagnosis, and shipped a FastAPI + WebSockets command dashboard with live pod telemetry and a human-in-the-loop remediation drawer. Every action is re-verified against sensors after it lands.",
+    githubUrl: "https://github.com/aegis-sre-team/Aegis-SRE",
+  },
+  {
+    id: "litlens",
+    title: "LitLens",
+    subtitle: "AI Study Companion with Hobby-Based Analogies & Overthinking Detection",
+    category: "ai",
+    statusBadge: "Full-Stack AI Product",
+    icon: "book",
+    tech: ["Next.js", "TypeScript", "FastAPI", "SQLModel", "OpenAI API", "Wikipedia/arXiv APIs"],
+    metrics: [
+      "Generates concept explanations as analogies drawn from a user's own hobbies, across 5 selectable depth levels (ELI5 to Expert)",
+      "Heuristic overthinking detector flags excessive regeneration, depth-toggling, or topic-repetition within rolling time windows",
+      "Grounds explanations against Wikipedia and arXiv abstracts to reduce hallucinated analogies",
+      "Token usage and cost tracked per request against configurable spend limits",
+    ],
+    challenge: "Generic AI tutoring explains every concept the same way, and overthinkers can spiral into repeatedly regenerating or drilling into a topic without noticing they've stopped learning and started stalling.",
+    architecture: "A FastAPI/SQLModel backend takes a topic, a hobby, and a depth level, prompts an OpenAI model for a grounded analogy, and tracks each session's regeneration count, depth-toggle count, and topic-repeat count against rolling 8-minute, 5-minute, and 1-day windows to detect overthinking behavior. A Next.js/TypeScript frontend drives the flow; sessions are anonymous with no PII stored.",
+    outcomes: "Shipped as a two-service, fully Dockerized app (FastAPI backend + Next.js frontend) with rate limiting, structured logging, and a feedback endpoint for iterating on analogy quality.",
+    githubUrl: "https://github.com/krishhsuri/LitLens",
   },
 ];
 
@@ -110,7 +148,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: "atrisi-exp",
     company: "ATRISI Education",
     role: "Applied AI Intern",
-    period: "Oct 2025 – Aug 2026 (10 Months)",
+    period: "June 2026 – Aug 2026 (3 Months)",
     location: "New Delhi, India (Hybrid)",
     badge: "Internship",
     summary: "Core engineer on ATRISI institutional OS monorepo spanning a production RAG engine, multi-provider LLM gateway, and multi-tenant RBAC across 54 backend services.",
@@ -143,16 +181,16 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: "worldquant-exp",
     company: "WorldQuant BRAIN",
     role: "Research Consultant",
-    period: "2025 – Present",
+    period: "Aug 2026 – Present",
     location: "Remote",
     badge: "Research Consultancy",
-    summary: "Official Research Consultant developing quantitative alpha models and statistical trading signals over global market equities.",
+    summary: "Official Research Consultant building statistical prediction models over large-scale global equity datasets, evaluated on strict out-of-sample criteria.",
     highlights: [
-      "Formulated, tested, and submitted 40+ quantitative alpha models targeting global equities.",
-      "Researched statistical equity alphas evaluating Sharpe ratio, turnover, drawdown, and information coefficient (IC).",
-      "Quantitative Research Consultant developing mathematical trading signals and portfolio optimization strategies.",
+      "Formulated, tested, and submitted 40+ statistical prediction models across global equity datasets.",
+      "Evaluated every model on out-of-sample metrics — risk-adjusted return, drawdown, stability, and correlation to existing models — rather than in-sample fit.",
+      "Applied rigorous validation discipline (no lookahead, cross-sectional normalization, turnover control) to separate genuine signal from overfitting.",
     ],
-    tech: ["Quantitative Finance", "Alpha Design", "Statistical Arbitrage", "Python", "Portfolio Optimization"],
+    tech: ["Statistical Modeling", "Signal Research", "Time-Series Analysis", "Python", "Backtesting & Validation"],
   },
 ];
 
@@ -162,20 +200,20 @@ export const NOTES: NoteItem[] = [
     title: "About Me & Engineering Philosophy",
     date: "Sep 12, 2026",
     category: "Personal",
-    snippet: "B.Tech CSE student at JIIT Noida. Bridging low-latency systems, quantitative rigor, and production AI.",
+    snippet: "B.Tech CSE student at JIIT Noida. Bridging low-latency systems, statistical rigor, and production AI.",
     content: `# About Me
 
 Hey, I'm **Krish Suri** 👋
 
-I'm a final-year Computer Science student at **Jaypee Institute of Information Technology (JIIT), Noida** (Aug 2023 – Aug 2027) with 9+ months of intensive internship experience building and shipping production AI systems end to end.
+I'm a final-year Computer Science student at **Jaypee Institute of Information Technology (JIIT), Noida** (Aug 2023 – Aug 2027) with internships at Terai DataLabs and ATRISI building and shipping production AI systems end to end.
 
 ### What I Care About
-1. **Low-Latency & Systems Rigor**: Building Matchbook in Rust taught me that correctness and latency predictability trump clever abstractions. When matching limit orders, memory layouts, cache misses, and lock contention are the difference between life and death.
-2. **Production AI Over Toy Demos**: Anyone can write a prompt wrapper. Shipping a 10-month production platform at ATRISI with modular backend services, database migrations, Langfuse OTel tracing, and automatic multi-provider fallback taught me how to make AI reliable at scale.
+1. **Low-Latency & Systems Rigor**: Building Matchbook in Rust taught me that correctness and predictable latency beat clever abstractions. Once you are matching millions of events, memory layout, cache behavior, and lock contention decide whether the system holds up or falls over.
+2. **Production AI Over Toy Demos**: Anyone can write a prompt wrapper. Shipping a production platform at ATRISI with modular backend services, database migrations, Langfuse OTel tracing, and automatic multi-provider fallback taught me how to make AI reliable at scale.
 3. **End-to-End Ownership**: From backend route design and database schemas to containerized Railway deployments and React UI delivery, I take problems from the first commit straight into production.
 
 ### Current Status
-- 🌟 **Official WorldQuant BRAIN Consultant** (40+ alphas submitted across global equities)
+- 🌟 **Official WorldQuant BRAIN Research Consultant** (40+ statistical models submitted across global equities)
 - 🚀 **Applied AI Intern at ATRISI** (Shipping institutional AI platform)
 - 🎯 **Open to Relocation & Remote Roles** across Systems, AI/ML, and Full-Stack Engineering.`,
   },
@@ -187,7 +225,7 @@ I'm a final-year Computer Science student at **Jaypee Institute of Information T
     snippet: "Deep dive into real production hurdles solved in a full-stack platform.",
     content: `# ATRISI Education: Production Engineering Deep Dive
 
-Over 10 months (Oct 2025 → Aug 2026), I was the primary contributor to the **ATRISI Education / JoaLLM platform**—spanning TypeScript, React, Fastify, and PostgreSQL.
+Over 3 months (June 2026 → Aug 2026), I was the primary contributor to the **ATRISI Education / JoaLLM platform**—spanning TypeScript, React, Fastify, and PostgreSQL.
 
 Here are three real production problems I diagnosed and resolved:
 
@@ -208,20 +246,20 @@ Here are three real production problems I diagnosed and resolved:
     id: "worldquant-brain",
     title: "Becoming a WorldQuant BRAIN Consultant",
     date: "Aug 15, 2026",
-    category: "Quantitative",
-    snippet: "Formulating 40+ alpha models, statistical risk metrics, and learning quantitative discipline.",
+    category: "Research",
+    snippet: "Building 40+ statistical prediction models and learning how to tell real signal from overfitting.",
     content: `# Journey to WorldQuant BRAIN Consultant
 
-Becoming an official Research Consultant for WorldQuant BRAIN was one of the most rewarding challenges of my engineering journey.
+Becoming an official Research Consultant for WorldQuant BRAIN was one of the most rewarding challenges of my engineering journey — and the place where I learned the most about validating a model honestly.
 
 ### The Milestones
-- Formulated and submitted **40+ alpha models** across diverse market regimes and asset universes.
-- Evaluated on statistical metrics: Information Coefficient (IC), Sharpe ratio (post-turnover costs), drawdowns, and correlation to existing alpha portfolios.
-- Demonstrated consistent out-of-sample edge and qualified for the official Research Consultant program.
+- Formulated and submitted **40+ statistical prediction models** across diverse market conditions and large equity datasets.
+- Evaluated on out-of-sample metrics: predictive correlation, risk-adjusted return after costs, drawdown, and correlation to existing models.
+- Demonstrated consistent out-of-sample performance and qualified for the official Research Consultant program.
 
 ### Key Takeaways
-1. **P-Hacking is Real**: A backtest that looks too good is usually overfitting to noise. Cross-validation and walk-forward testing are mandatory.
-2. **Economic Logic First**: Every mathematical expression must be grounded in an underlying market microstructure or behavioral reason (e.g., liquidity imbalance, lead-lag effects, mean-reversion).`,
+1. **Overfitting Is the Default**: A result that looks too good almost always means the model memorized noise. Walk-forward testing and strict out-of-sample splits are non-negotiable — a lesson that transfers directly to any ML system.
+2. **Reasoning Before Math**: Every model needs a plausible real-world mechanism behind it, not just a correlation that happened to survive the data.`,
   },
   {
     id: "tech-stack-notes",
@@ -263,7 +301,7 @@ Becoming an official Research Consultant for WorldQuant BRAIN was one of the mos
 
 I am actively open to opportunities across:
 - **Applied AI / Machine Learning Engineer**
-- **Quantitative Software Engineer (Systems & Execution)**
+- **Low-Latency / Performance Systems Engineer**
 - **Full-Stack Software Engineer**
 - **Founding / Early-Stage Startup Engineer**
 
@@ -285,17 +323,17 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Low-Latency & Systems",
     color: "#f59e0b",
-    skills: ["Rust", "PyO3 / maturin", "C++", "Linux & Bash", "Memory-Mapped Files", "Data Structures", "Criterion Benchmarking"],
+    skills: ["Rust", "Go", "PyO3 / maturin", "C++", "Linux & Bash", "Memory-Mapped Files", "Data Structures", "Criterion Benchmarking"],
   },
   {
     title: "AI & LLM Engineering",
     color: "#06b6d4",
-    skills: ["Production RAG", "pgvector", "Reciprocal Rank Fusion (RRF)", "HyDE", "GraphRAG", "Multi-Provider LLM Gateway", "LangChain", "Whisper ASR", "LlamaParse", "Langfuse OTel"],
+    skills: ["Production RAG", "pgvector", "Reciprocal Rank Fusion (RRF)", "HyDE", "GraphRAG", "Multi-Provider LLM Gateway", "LangChain", "Ollama", "OpenAI API", "Whisper ASR", "LlamaParse", "Langfuse OTel"],
   },
   {
-    title: "Machine Learning & Quant",
+    title: "Machine Learning & Modeling",
     color: "#10b981",
-    skills: ["PyTorch", "TimescaleDB", "LSTM / TCN / Transformers", "Avellaneda-Stoikov Model", "Granger Causality", "Alpha Model Design", "Walk-Forward Validation", "spaCy NLP"],
+    skills: ["PyTorch", "TimescaleDB", "LSTM / TCN / Transformers", "Time-Series Forecasting", "Granger Causality", "Statistical Signal Design", "Walk-Forward Validation", "spaCy NLP"],
   },
   {
     title: "Backend & Data Infrastructure",
@@ -310,6 +348,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "DevOps & Cloud",
     color: "#ef4444",
-    skills: ["Docker & Multi-Stage Builds", "Docker Compose", "Kubernetes", "Railway PaaS", "AWS EC2", "GitHub Actions CI/CD", "Nginx", "Prometheus"],
+    skills: ["Docker & Multi-Stage Builds", "Docker Compose", "Kubernetes", "Cilium", "Oracle Cloud", "Railway PaaS", "AWS EC2", "GitHub Actions CI/CD", "Nginx", "Prometheus"],
   },
 ];

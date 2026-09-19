@@ -28,7 +28,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
-  category: 'quant' | 'ai' | 'systems';
+  category: 'systems' | 'fintech' | 'ai';
   statusBadge?: string;
   isPrivate?: boolean;
   icon: string;

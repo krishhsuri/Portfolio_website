@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ProjectItem } from "@/types/desktop";
+import { getProjectEmoji } from "@/data/projectIcons";
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -27,7 +28,7 @@ export default function ProjectCard({
         }`}
       >
         <div className="flex items-center gap-3 min-w-0">
-          <span className="text-xl shrink-0">{project.icon === "chart" ? "📈" : project.icon === "building" ? "🏛️" : project.icon === "zap" ? "⚡" : project.icon === "trending" ? "📊" : "💬"}</span>
+          <span className="text-xl shrink-0">{getProjectEmoji(project.icon)}</span>
           <div className="min-w-0">
             <div className="font-semibold text-white truncate flex items-center gap-2">
               <span>{project.title}</span>
@@ -64,17 +65,7 @@ export default function ProjectCard({
       <div>
         {/* Top Header & Badges */}
         <div className="flex justify-between items-start mb-3">
-          <span className="text-3xl shrink-0">
-            {project.icon === "chart"
-              ? "📈"
-              : project.icon === "building"
-              ? "🏛️"
-              : project.icon === "zap"
-              ? "⚡"
-              : project.icon === "trending"
-              ? "📊"
-              : "💬"}
-          </span>
+          <span className="text-3xl shrink-0">{getProjectEmoji(project.icon)}</span>
 
           <div className="flex flex-col items-end gap-1">
             {project.isPrivate ? (

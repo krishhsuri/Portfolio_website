@@ -12,23 +12,23 @@ export default function EngineeringSpectrum() {
   const disciplines = [
     {
       number: "01",
-      title: "Low-Latency Systems & Quant",
-      tagline: "Microsecond determinism, market microstructure, and quantitative alpha models.",
+      title: "Low-Latency Systems & Performance",
+      tagline: "Microsecond determinism, zero-copy interop, and statistically validated modeling.",
       icon: <TrendingUp className="text-orange-600" size={22} />,
       accentBorder: "border-orange-200/80 hover:border-orange-400",
       accentBadge: "bg-orange-50 text-orange-800 border-orange-200",
       keySystems: [
         {
-          title: "Deterministic Limit Order Book (Matchbook)",
-          description: "In-memory matching engine in Rust using BTreeMap price levels and FIFO queue priority. Exposes zero-copy PyO3 bindings with 50+ Rust unit and invariant specs passing."
+          title: "Deterministic Matching Engine (Matchbook)",
+          description: "In-memory Rust engine using BTreeMap price levels and FIFO queue priority for predictable O(log n) matching. Exposes zero-copy PyO3 bindings with 50+ Rust unit and invariant specs passing."
         },
         {
-          title: "Market Microstructure & Quoting Simulation",
-          description: "Implemented the Avellaneda-Stoikov market-making model, quadratic variation session volatility, and discrete-event wire latency simulation via min-heaps."
+          title: "Discrete-Event Latency Simulation",
+          description: "Min-heap event scheduler that models real network round-trips instead of instantaneous execution, plus integer-only accounting to avoid float drift across millions of events."
         },
         {
-          title: "Quantitative Alpha Formulation (WorldQuant BRAIN)",
-          description: "Research Consultant formulating, testing, and submitting 40+ mathematical alpha models targeting global equity universes."
+          title: "Statistical Signal Research (WorldQuant BRAIN)",
+          description: "Research Consultant formulating, testing, and submitting 40+ statistical prediction models over large-scale global equity datasets, judged strictly out-of-sample."
         },
         {
           title: "Financial Time-Series Modeling (FinLagX)",

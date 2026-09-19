@@ -2,7 +2,7 @@
 
 import React from "react";
 
-export type FinderCategory = "all" | "quant" | "ai" | "internships" | "honors";
+export type FinderCategory = "all" | "systems" | "fintech" | "ai" | "internships" | "honors";
 
 interface FinderSidebarProps {
   activeCategory: FinderCategory;
@@ -13,7 +13,8 @@ interface FinderSidebarProps {
 
 const CATEGORIES: { id: FinderCategory; label: string; icon: string }[] = [
   { id: "all", label: "All Works", icon: "⚡" },
-  { id: "quant", label: "Quant & Systems", icon: "📈" },
+  { id: "systems", label: "Low-Latency Systems", icon: "⏱️" },
+  { id: "fintech", label: "Fintech & Data", icon: "📈" },
   { id: "ai", label: "Production AI", icon: "🤖" },
   { id: "internships", label: "Internships", icon: "💼" },
   { id: "honors", label: "Honors & Research", icon: "🏆" },

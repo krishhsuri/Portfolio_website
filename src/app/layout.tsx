@@ -10,7 +10,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Krish Suri | Software & AI/ML Engineer",
   description:
-    "Software & AI/ML Systems Engineer. Quantitative Research Consultant at WorldQuant BRAIN, Applied AI engineer across RAG, LLM gateways, and low-latency systems in Rust.",
+    "Software & AI/ML Systems Engineer. Research Consultant at WorldQuant BRAIN, Applied AI engineer across RAG, LLM gateways, Kubernetes automation, and low-latency systems in Rust.",
   keywords: [
     "Krish Suri",
     "Software Engineer",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Krish Suri | Software & AI/ML Engineer",
     description:
-      "Software & AI/ML Systems Engineer. Quantitative Research Consultant at WorldQuant BRAIN and Applied AI engineer across RAG, LLM gateways, and low-latency systems in Rust.",
+      "Software & AI/ML Systems Engineer. Research Consultant at WorldQuant BRAIN and Applied AI engineer across RAG, LLM gateways, Kubernetes automation, and low-latency systems in Rust.",
     type: "website",
   },
   icons: {

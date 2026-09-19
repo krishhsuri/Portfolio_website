@@ -19,7 +19,8 @@ export default function Finder() {
   const filteredProjects = useMemo(() => {
     return PROJECTS.filter((p) => {
       // Category filter
-      if (activeCategory === "quant" && p.category !== "quant") return false;
+      if (activeCategory === "systems" && p.category !== "systems") return false;
+      if (activeCategory === "fintech" && p.category !== "fintech") return false;
       if (activeCategory === "ai" && p.category !== "ai") return false;
 
       // Tag filter
@@ -148,7 +149,7 @@ export default function Finder() {
             ) : activeCategory === "honors" ? (
               <div className="space-y-4 select-text">
                 <div className="text-xs text-slate-400 font-mono">
-                  Honors, Research Consultancies & Publications:
+                  Honors & Research Consultancies:
                 </div>
                 {/* WorldQuant BRAIN Card */}
                 <div className="bg-slate-900/70 border border-amber-500/30 rounded-2xl p-5 space-y-3 shadow-lg shadow-amber-500/5">
@@ -158,35 +159,17 @@ export default function Finder() {
                         <span>WorldQuant BRAIN</span>
                         <span className="text-amber-400 text-xs font-mono">• Research Consultant</span>
                       </div>
-                      <div className="text-slate-400 text-xs mt-0.5">Submitted 40+ Alpha Models | Passed Gold Threshold</div>
+                      <div className="text-slate-400 text-xs mt-0.5">Submitted 40+ Statistical Models | Passed Gold Threshold</div>
                     </div>
                     <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/40">
                       ★ Gold Consultant
                     </span>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed">
-                    Qualified for and signed into the WorldQuant BRAIN Research Consultant Program after engineering 40+ profitable quantitative alpha models evaluated against out-of-sample statistical metrics (Sharpe, Drawdown, Information Coefficient).
+                    Qualified for and signed into the WorldQuant BRAIN Research Consultant Program after engineering 40+ statistical prediction models over global equity datasets, each judged on strict out-of-sample metrics rather than in-sample fit (risk-adjusted return, drawdown, predictive correlation).
                   </p>
                 </div>
 
-                {/* IMSCI Conference Publication Card */}
-                <div className="bg-slate-900/70 border border-blue-500/30 rounded-2xl p-5 space-y-3 shadow-lg shadow-blue-500/5">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <div className="text-base font-bold text-white flex items-center gap-2">
-                        <span>IMSCI Conference</span>
-                        <span className="text-blue-400 text-xs font-mono">• Academic Paper</span>
-                      </div>
-                      <div className="text-slate-400 text-xs mt-0.5">Fuzzy Time-Series & Lead-Lag Forecasting Analysis</div>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold border border-blue-500/40">
-                      📄 Under Review
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Research presenting econometric lead-lag causal topology and deep learning validation for multi-asset forecasting, fixing train/test performance gaps caused by non-stationary date splits.
-                  </p>
-                </div>
               </div>
             ) : (
               /* Projects Grid / List */

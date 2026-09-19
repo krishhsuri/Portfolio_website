@@ -48,7 +48,7 @@ export default function Home() {
       {/* Minimalist Studio Footer */}
       <Footer />
 
-      {/* Interactive Quant Terminal Console */}
+      {/* Interactive Engineering Terminal Console */}
       <TerminalDrawer
         isOpen={terminalOpen}
         onClose={() => setTerminalOpen(false)}

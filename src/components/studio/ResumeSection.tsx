@@ -86,6 +86,16 @@ export default function ResumeSection() {
             </div>
           </div>
 
+          {/* Professional Summary */}
+          <div>
+            <h2 className="text-xs font-mono uppercase tracking-wider text-orange-700 mb-3 font-semibold">
+              Professional Summary
+            </h2>
+            <p className="text-sm text-stone-700 leading-relaxed">
+              Software &amp; AI/ML systems engineer with internships at ATRISI (June–Aug 2026) and Terai shipping production platforms end to end — backends, database schema, RAG pipelines, and multi-provider LLM gateways. Independent work covers a microsecond matching engine in Rust, a Kubernetes self-healing controller with a local LLM diagnostic brain, cascaded email classification, a multi-asset market-data forecasting stack, and a full-stack AI study product. Research Consultant at WorldQuant BRAIN since Aug 2026 (40+ statistical models, judged out-of-sample). Open to remote work and relocation.
+            </p>
+          </div>
+
           {/* Education */}
           <div>
             <h2 className="text-xs font-mono uppercase tracking-wider text-orange-700 mb-3 font-semibold">

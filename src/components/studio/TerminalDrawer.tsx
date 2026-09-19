@@ -15,7 +15,7 @@ interface TerminalLine {
 }
 
 const INITIAL_OUTPUT: TerminalLine[] = [
-  { type: "system", text: "KrishOS Quant Console [Version 2.6.0-release]" },
+  { type: "system", text: "KrishOS Engineering Console [Version 2.6.0-release]" },
   { type: "system", text: "Connected to Darwin x86_64 / arm64 systems runner." },
   { type: "system", text: "Type 'help' for available commands or 'whoami' for candidate summary." },
 ];
@@ -57,8 +57,8 @@ export default function TerminalDrawer({ isOpen, onClose }: TerminalDrawerProps)
           type: "output",
           text: `Available commands:
   whoami        Display candidate profile summary
-  alphas        WorldQuant BRAIN consultant credentials & stats
-  matchbook     Rust/PyO3 Limit Order Book Lab architecture specs
+  research      WorldQuant BRAIN consultant credentials & stats
+  matchbook     Rust/PyO3 low-latency matching engine architecture specs
   atrisi        ATRISI platform systems & architecture
   stack         Engineering skills & technologies
   resume        Download official resume PDF
@@ -79,25 +79,26 @@ Status: WorldQuant BRAIN Consultant • Applied AI Intern @ ATRISI Education`,
         });
         break;
 
-      case "alphas":
+      case "research":
         newLines.push({
           type: "output",
           text: `[WorldQuant BRAIN Research]
 Status: Official Research Consultant
-Alphas Formulated: 40+ mathematical alpha models
-Universe: Top global equity cross-sections (price/volume, fundamentals, analysts)
-Evaluation: Sharpe ratio, drawdown control, turnover discipline, zero lookahead bias`,
+Since: Aug 2026 – Present
+Models Submitted: 40+ statistical prediction models
+Dataset: Global equity cross-sections (price/volume, fundamentals, analyst data)
+Evaluation: Risk-adjusted return, drawdown control, stability, zero lookahead bias`,
         });
         break;
 
       case "matchbook":
         newLines.push({
           type: "output",
-          text: `[Matchbook Limit Order Book Lab]
+          text: `[Matchbook Low-Latency Matching Engine]
 Repository: Building Privately in Rust
-Core Engine: Rust (OrderBook, PriceLevel, BTreeMap order queue with FIFO priority)
-Bindings: PyO3 Python zero-copy bindings
-Strategy Model: Avellaneda-Stoikov market-making model & wire latency simulation`,
+Core Engine: Rust (BTreeMap price levels, VecDeque FIFO order queues)
+Bindings: PyO3 zero-copy Python bindings via maturin
+Simulation: Discrete-event min-heap wire latency & integer-only accounting`,
         });
         break;
 
@@ -105,7 +106,7 @@ Strategy Model: Avellaneda-Stoikov market-making model & wire latency simulation
         newLines.push({
           type: "output",
           text: `[ATRISI Education Platform]
-Duration: 10 Months (Oct 2025 - Present)
+Duration: 3 Months (June 2026 – Aug 2026)
 Scope: Multi-Tenant RBAC, Multi-Provider LLM Gateway, Production RAG & ETL
 Stack: Fastify, Drizzle ORM, PostgreSQL, pgvector, BullMQ, Redis, React 18
 Key Systems: RRF + HyDE RAG engine, GraphRAG Text-to-SQL, Langfuse OTel tracing`,
@@ -148,7 +149,7 @@ LinkedIn: ${PORTFOLIO_OWNER.linkedin}`,
           type: "output",
           text: `[PROTOCOL INITIATED]
 Thank you for your interest in hiring Krish Suri.
-Status: Actively interviewing for Quantitative Development, Systems Engineering, and Applied AI roles.
+Status: Actively interviewing for Systems Engineering, Applied AI, and Full-Stack roles.
 Next step: Send an introductory email to ${PORTFOLIO_OWNER.email} or connect on LinkedIn.`,
         });
         break;
@@ -270,7 +271,7 @@ Next step: Send an introductory email to ${PORTFOLIO_OWNER.email} or connect on 
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Type 'help', 'alphas', 'matchbook', 'atrisi'..."
+            placeholder="Type 'help', 'research', 'matchbook', 'atrisi'..."
             className="flex-1 bg-transparent text-white focus:outline-none placeholder:text-stone-500 font-mono"
             autoFocus
           />

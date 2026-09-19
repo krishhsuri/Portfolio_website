@@ -3,6 +3,7 @@
 import React from "react";
 import { ProjectItem } from "@/types/desktop";
 import { ExternalLink, Github, ShieldAlert, CheckCircle2 } from "lucide-react";
+import { getProjectEmoji } from "@/data/projectIcons";
 
 interface ProjectDetailDrawerProps {
   project: ProjectItem | null;
@@ -21,17 +22,7 @@ export default function ProjectDetailDrawer({
         {/* Header */}
         <div className="flex justify-between items-start">
           <div className="flex items-center gap-2.5">
-            <span className="text-3xl">
-              {project.icon === "chart"
-                ? "📈"
-                : project.icon === "building"
-                ? "🏛️"
-                : project.icon === "zap"
-                ? "⚡"
-                : project.icon === "trending"
-                ? "📊"
-                : "💬"}
-            </span>
+            <span className="text-3xl">{getProjectEmoji(project.icon)}</span>
             <div>
               <h3 className="text-base font-bold text-white">{project.title}</h3>
               <div className="text-[11px] text-slate-400">{project.subtitle}</div>
@@ -54,7 +45,7 @@ export default function ProjectDetailDrawer({
               <span>Proprietary Research & Private Engine</span>
             </div>
             <p className="text-[11px] text-slate-300 leading-relaxed">
-              This repository contains proprietary market-making algorithms and matching core logic. Architecture and invariant test suites are documented here.
+              This repository contains the proprietary matching core and strategy logic. The architecture and invariant test suites are documented here.
             </p>
           </div>
         ) : (

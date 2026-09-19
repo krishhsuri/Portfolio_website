@@ -91,7 +91,7 @@ drwxr-xr-x  experience/
               "============================================================",
               "  ATRISI EDUCATION / JoaLLM PRODUCTION SCORECARD",
               "============================================================",
-              "  • Total Commits:     713 across 8 branches (10-month tenure)",
+              "  • Total Commits:     713 across 8 branches (3-month tenure)",
               "  • Codebase Size:     901 source files (8.31 MB TypeScript/SQL)",
               "  • Backend Stack:     Fastify • PostgreSQL • Drizzle ORM • BullMQ",
               "  • Production RAG:    RRF • HyDE • GraphRAG • pgvector search",
@@ -107,11 +107,11 @@ drwxr-xr-x  experience/
             type: "ascii",
             asciiLines: [
               "============================================================",
-              "  MATCHBOOK: LIMIT ORDER BOOK & MARKET-MAKING LAB (RUST)",
+              "  MATCHBOOK: LOW-LATENCY IN-MEMORY MATCHING ENGINE (RUST)",
               "============================================================",
               "  • Core Engine:       Rust (engine-core) via BTreeMap price levels",
               "  • Python FFI:        PyO3 + maturin zero-copy bindings",
-              "  • Quoting Model:     Avellaneda-Stoikov session volatility quoting",
+              "  • Determinism:       Strict FIFO time priority, integer-only accounting",
               "  • Realism Engine:    FIFO queue-ahead walk & discrete latency heap",
               "  • Verified Tests:    50 Rust tests passing (invariants & golden)",
               "  • Strategy Tests:    63 Python tests passing (P&L & execution)",
@@ -168,8 +168,8 @@ drwxr-xr-x  experience/
         newLines.push({
           type: "output",
           text: `Current Engineering Status:
-  • ATRISI: Applied AI Intern (10-month production monorepo)
-  • WorldQuant BRAIN: Official Research Consultant (40+ alphas passed Gold)
+  • ATRISI: Applied AI Intern (June 2026 – Aug 2026)
+  • WorldQuant BRAIN: Official Research Consultant (Aug 2026 – Present, 40+ models passed Gold)
   • Matchbook: Phase 1 & 2 Complete (50 Rust / 63 Python tests green)
   • Candidate: Open to Relocation & Remote Roles`,
         });

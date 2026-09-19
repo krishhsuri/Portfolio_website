@@ -133,7 +133,7 @@ export default function SystemSettings() {
 
               <div className="flex justify-between items-center py-1 border-b border-white/5">
                 <span className="text-slate-400">WorldQuant BRAIN</span>
-                <span className="text-white font-mono">Official Consultant (40+ Alphas)</span>
+                <span className="text-white font-mono">Official Consultant (40+ Models)</span>
               </div>
 
               <div className="flex justify-between items-center py-1">

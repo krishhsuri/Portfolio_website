@@ -5,26 +5,33 @@ import { PROJECTS } from "@/data/portfolioData";
 import { ProjectItem } from "@/types/desktop";
 import { 
   ArrowUpRight, 
-  Layers, 
   Lock, 
   CheckCircle2, 
   X, 
   ExternalLink, 
   TrendingUp, 
-  Database 
+  Timer,
+  Mail,
+  ShieldCheck,
+  BookOpen
 } from "lucide-react";
 
 export default function SystemsBento() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  const getSystemIcon = (id: string) => {
-    switch (id) {
-      case "matchbook":
-        return <TrendingUp className="text-orange-600" size={20} />;
-      case "orbit":
-        return <Layers className="text-rose-600" size={20} />;
-      case "finlagx":
-        return <Database className="text-amber-700" size={20} />;
+  // Keyed off project.icon so these stay in sync with the emoji glyphs used in the Finder app.
+  const getSystemIcon = (icon: string) => {
+    switch (icon) {
+      case "speed":
+        return <Timer className="text-orange-600" size={20} />;
+      case "chart":
+        return <TrendingUp className="text-amber-700" size={20} />;
+      case "mail":
+        return <Mail className="text-rose-600" size={20} />;
+      case "shield":
+        return <ShieldCheck className="text-emerald-700" size={20} />;
+      case "book":
+        return <BookOpen className="text-indigo-600" size={20} />;
       default:
         return <TrendingUp className="text-orange-600" size={20} />;
     }
@@ -45,7 +52,7 @@ export default function SystemsBento() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-stone-600 max-w-md">
-            Independent systems, limit order book architectures, and machine learning platforms.
+            Independent low-latency systems, self-healing infrastructure, fintech data platforms, and applied AI products.
           </p>
         </div>
 
@@ -67,7 +74,7 @@ export default function SystemsBento() {
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
                       <div className="p-2.5 rounded-xl bg-stone-50 border border-stone-200 shadow-xs">
-                        {getSystemIcon(project.id)}
+                        {getSystemIcon(project.icon)}
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
@@ -154,7 +161,7 @@ export default function SystemsBento() {
               {/* Modal Header */}
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-3 rounded-xl bg-white border border-stone-200 shadow-xs">
-                  {getSystemIcon(selectedProject.id)}
+                  {getSystemIcon(selectedProject.icon)}
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
